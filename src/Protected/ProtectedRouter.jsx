@@ -1,7 +1,7 @@
 import React from "react";
 
-const ProtectedRouter = () => {
-  return <div>ProtectedRouter</div>;
+const ProtectedRouter = ({ children }) => {
+  return <div>{children}</div>;
 };
 
 export default ProtectedRouter;
