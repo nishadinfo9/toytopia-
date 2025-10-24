@@ -5,7 +5,7 @@ const Button = ({ type = "submit", children, className = "", onclick }) => {
     <div className="form-control mt-6">
       <button
         onClick={onclick}
-        className={`${className} btn btn-primary w-full `}
+        className={`${className} btn w-full `}
         type={type}
       >
         {children}

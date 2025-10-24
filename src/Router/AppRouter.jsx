@@ -8,6 +8,7 @@ import Layout from "../Layout/Layout";
 import Notfound from "../pages/Notfound";
 import ForgotPassword from "../pages/ForgotPassword";
 import Profile from "../pages/Profile";
+import ToyDetails from "../pages/ToyDetails";
 
 const AppRouter = () => {
   const router = createBrowserRouter([
@@ -22,11 +23,8 @@ const AppRouter = () => {
         {
           index: true,
           path: "/",
-          element: (
-            <ProtectedRouter>
-              <Home />
-            </ProtectedRouter>
-          ),
+          loader: () => fetch("/toy.json"),
+          element: <Home />,
         },
         {
           index: true,
@@ -34,6 +32,16 @@ const AppRouter = () => {
           element: (
             <ProtectedRouter>
               <Profile />
+            </ProtectedRouter>
+          ),
+        },
+        {
+          index: true,
+          path: "/product/:id",
+          loader: () => fetch("/toy.json"),
+          element: (
+            <ProtectedRouter>
+              <ToyDetails />
             </ProtectedRouter>
           ),
         },

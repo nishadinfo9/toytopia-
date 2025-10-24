@@ -1,13 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import Button from "../utils/Button";
 import { UserContext } from "../contex/AuthContext";
-import Loader from "../utils/Loader";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const { userData, loggedOut } = useContext(UserContext);
-  console.log(userData);
 
   const logoutHandler = async () => {
     if (!userData) return;
@@ -17,10 +15,10 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-base-100 h-16 shadow-sm p-5 md:px-10">
       <div className="navbar-start">
         <div className="flex-1">
-          <Link to={"/"} className="font-semibold text-xl">
+          <Link to={"/"} className="font-semibold text-2xl">
             ToyTopia
           </Link>
         </div>
@@ -28,19 +26,23 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
           <li>
-            <Link to={"/"}>Item 1</Link>
-          </li>
-          <li>
-            <Link to={"/"}>Item 3</Link>
+            <NavLink to={"/"}>Home</NavLink>
           </li>
         </ul>
       </div>
 
       <div className="navbar-end space-x-5">
-        <Button userData onclick={logoutHandler} className={`mb-6`}>
-          {userData ? "Logout" : "Login"}
-        </Button>
-        <Link to={'/profile'}>
+        {userData ? (
+          <Button onclick={logoutHandler} className={`mb-6 btn-error`}>
+            {/* {userData ? "Logout" : "Login"} */}
+            Logout
+          </Button>
+        ) : (
+          <Link className="btn btn-primary" to="login">
+            Login
+          </Link>
+        )}
+        <Link to={"/profile"}>
           <div className="dropdown dropdown-end ">
             <div
               tabIndex={0}

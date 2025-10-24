@@ -3,13 +3,13 @@ import Input from "../utils/Input";
 import Button from "../utils/Button";
 import { useForm } from "react-hook-form";
 import { UserContext } from "../contex/AuthContext";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import SocialLogin from "../components/SocialLogin";
 
 const Register = () => {
   const navigate = useNavigate();
   const { registerUser, userUpdate } = useContext(UserContext);
-  const [passwordChange, setPasswordChange] = useState(null);
+  const location = useLocation();
 
   const {
     register,
@@ -30,10 +30,8 @@ const Register = () => {
       if (createUser) {
         await userUpdate(Name, PhotoURL);
       }
-      console.log(createUser);
-      console.log("created");
       reset();
-      navigate("/");
+      navigate(location.state || "/");
     } catch (error) {
       console.log(error);
     }
@@ -91,7 +89,9 @@ const Register = () => {
             })}
             error={errors?.Password?.message}
           />
-          <Button type={"submit"}>Register</Button>
+          <Button className="btn-primary" type={"submit"}>
+            Register
+          </Button>
         </form>
         <SocialLogin />
         <div className="flex justify-between text-sm mt-4">

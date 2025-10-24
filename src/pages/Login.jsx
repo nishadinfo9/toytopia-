@@ -3,12 +3,14 @@ import Input from "../utils/Input";
 import Button from "../utils/Button";
 import { useForm } from "react-hook-form";
 import { UserContext } from "../contex/AuthContext";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import SocialLogin from "../components/SocialLogin";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { loggedInUser, getCurrentUser } = useContext(UserContext);
+  const location = useLocation();
+  console.log(location);
+  const { loggedInUser } = useContext(UserContext);
   const {
     register,
     handleSubmit,
@@ -21,7 +23,7 @@ const Login = () => {
     const { Email, Password } = data;
     await loggedInUser(Email, Password);
     reset();
-    navigate("/");
+    navigate(location.state || "/");
   };
 
   return (
@@ -64,7 +66,9 @@ const Login = () => {
           <Link to="/forgot-password" className="hover:underline text-gray-400">
             Forgot Password?
           </Link>
-          <Button type={"submit"}>Login</Button>
+          <Button className="btn-primary" type={"submit"}>
+            Login
+          </Button>
         </form>
         <SocialLogin />
         <div className="flex items-center justify-between text-sm mt-4">

@@ -10,7 +10,7 @@ const ProtectedRouter = ({ children }) => {
   if (loading) return <Loader />;
   if (userData && userData?.email) return children;
 
-  return <Navigate to={location.state || "/login"} />;
+  return <Navigate state={location.pathname} to={"/login"} />;
 };
 
 export default ProtectedRouter;

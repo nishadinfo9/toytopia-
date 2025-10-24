@@ -1,15 +1,16 @@
 import React, { useContext } from "react";
 import { UserContext } from "../contex/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const SocialLogin = () => {
   const { googleLogin } = useContext(UserContext);
   const navigate = useNavigate();
+  const location = useLocation();
   const googleLoginHandler = async () => {
     try {
       const user = await googleLogin();
       console.log("created", user);
-      navigate("/");
+      navigate(location.state || "/");
     } catch (error) {
       console.log(error);
     }

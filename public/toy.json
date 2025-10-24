@@ -1,0 +1,74 @@
+[
+  {
+    "toyId": 1,
+    "toyName": "Lego Classic Bricks",
+    "sellerName": "Toys R Us Local",
+    "sellerEmail": "contact@toysruslocal.com",
+    "price": 49.99,
+    "rating": 4.7,
+    "availableQuantity": 75,
+    "description": "A timeless set of colorful Lego bricks that encourages creativity and problem-solving. Kids can build anything they imagine, from houses to vehicles.",
+    "thumbnail": "https://i.ibb.co.com/21B1Yw1h/toy1.png",
+    "subCategory": "Building Blocks"
+  },
+  {
+    "toyId": 2,
+    "toyName": "Hot Wheels Race Track",
+    "sellerName": "Speedy Toys Hub",
+    "sellerEmail": "support@speedytoys.com",
+    "price": 29.99,
+    "rating": 4.5,
+    "availableQuantity": 120,
+    "description": "An exciting looping race track for Hot Wheels cars. Perfect for high-speed racing fans and car lovers.",
+    "thumbnail": "https://i.ibb.co.com/jZMS3rQh/toy2.jpg",
+    "subCategory": "Vehicles"
+  },
+  {
+    "toyId": 3,
+    "toyName": "Barbie Dreamhouse",
+    "sellerName": "Doll World Store",
+    "sellerEmail": "info@dollworld.com",
+    "price": 89.99,
+    "rating": 4.8,
+    "availableQuantity": 40,
+    "description": "A luxurious three-story Barbie Dreamhouse with lights, sounds, and interactive accessories for endless play.",
+    "thumbnail": "https://i.ibb.co.com/1Yh4ZhJP/toy3.jpg",
+    "subCategory": "Dolls"
+  },
+  {
+    "toyId": 4,
+    "toyName": "Remote Control Helicopter",
+    "sellerName": "Fly High Electronics",
+    "sellerEmail": "sales@flyhightoys.com",
+    "price": 59.99,
+    "rating": 4.3,
+    "availableQuantity": 55,
+    "description": "A lightweight, rechargeable RC helicopter with stable flight control and LED lights for night flying.",
+    "thumbnail": "https://i.ibb.co.com/5h3KnKLW/toy4.jpg",
+    "subCategory": "Remote Control"
+  },
+  {
+    "toyId": 5,
+    "toyName": "Stuffed Teddy Bear",
+    "sellerName": "Cuddle Corner",
+    "sellerEmail": "hello@cuddlecorner.com",
+    "price": 19.99,
+    "rating": 4.9,
+    "availableQuantity": 200,
+    "description": "A soft and adorable plush teddy bear made of high-quality materials, perfect for cuddles and gifts.",
+    "thumbnail": "https://i.ibb.co.com/bRFL5Bw1/toy5.jpg",
+    "subCategory": "Soft Toys"
+  },
+  {
+    "toyId": 6,
+    "toyName": "Wooden Train Set",
+    "sellerName": "Classic Toy Makers",
+    "sellerEmail": "sales@classictoymakers.com",
+    "price": 39.99,
+    "rating": 4.6,
+    "availableQuantity": 90,
+    "description": "A durable wooden train set with tracks and magnetic cars, perfect for imaginative play and coordination.",
+    "thumbnail": "https://i.ibb.co.com/mVwzsPw0/toy6.jpg",
+    "subCategory": "Educational Toys"
+  }
+]
