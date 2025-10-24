@@ -5,11 +5,11 @@ import { useForm } from "react-hook-form";
 import { UserContext } from "../contex/AuthContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import SocialLogin from "../components/SocialLogin";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  console.log(location);
   const { loggedInUser } = useContext(UserContext);
   const {
     register,
@@ -19,11 +19,16 @@ const Login = () => {
   } = useForm();
 
   const onSubmited = async (data) => {
-    if (!data) return;
-    const { Email, Password } = data;
-    await loggedInUser(Email, Password);
-    reset();
-    navigate(location.state || "/");
+    try {
+      if (!data) return;
+      const { Email, Password } = data;
+      await loggedInUser(Email, Password);
+      reset();
+      navigate(location.state || "/");
+      toast.success("login successfully");
+    } catch (error) {
+      toast.error("login faild");
+    }
   };
 
   return (

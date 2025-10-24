@@ -3,6 +3,7 @@ import { useLoaderData, useParams } from "react-router-dom";
 import Input from "../utils/Input";
 import Button from "../utils/Button";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 
 const ToyDetails = () => {
   const { id } = useParams();
@@ -21,6 +22,7 @@ const ToyDetails = () => {
     if (!data) return;
     console.log(data, "done");
     reset();
+    toast("play succesfully");
   };
 
   return (

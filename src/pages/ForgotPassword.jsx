@@ -4,6 +4,7 @@ import Input from "../utils/Input";
 import { useForm } from "react-hook-form";
 import { UserContext } from "../contex/AuthContext";
 import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const ForgotPassword = () => {
   const { ForgotPassword } = useContext(UserContext);
@@ -20,8 +21,10 @@ const ForgotPassword = () => {
     try {
       await ForgotPassword(data.Email);
       setMessage(true);
+      toast.success("password forgotten check email");
     } catch (error) {
       console.log(error);
+      toast.error("password forgot faild");
     }
   };
 

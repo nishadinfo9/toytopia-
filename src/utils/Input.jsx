@@ -22,6 +22,7 @@ const Input = ({
       {type === "password" ? (
         <div className="flex items-center">
           <input
+            onChange={(e) => changeFun(e)}
             type={type}
             className={`input input-bordered w-full ${className}`}
             {...props}

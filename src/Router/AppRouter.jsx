@@ -9,6 +9,7 @@ import Notfound from "../pages/Notfound";
 import ForgotPassword from "../pages/ForgotPassword";
 import Profile from "../pages/Profile";
 import ToyDetails from "../pages/ToyDetails";
+import { ToastContainer } from "react-toastify";
 
 const AppRouter = () => {
   const router = createBrowserRouter([
@@ -51,6 +52,7 @@ const AppRouter = () => {
 
   return (
     <>
+      <ToastContainer autoClose={3000} />,
       <RouterProvider router={router}></RouterProvider>
     </>
   );

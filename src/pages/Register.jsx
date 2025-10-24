@@ -32,8 +32,10 @@ const Register = () => {
       }
       reset();
       navigate(location.state || "/");
+      toast.success("registered successfully");
     } catch (error) {
       console.log(error);
+      toast.error("register faild");
     }
   };
 

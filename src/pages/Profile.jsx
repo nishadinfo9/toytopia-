@@ -3,6 +3,7 @@ import Input from "../utils/Input";
 import Button from "../utils/Button";
 import { useForm } from "react-hook-form";
 import { UserContext } from "../contex/AuthContext";
+import { toast } from "react-toastify";
 
 const Profile = () => {
   const { userUpdate, userData, setLoading } = useContext(UserContext);
@@ -15,6 +16,7 @@ const Profile = () => {
     setLoading(false);
     reset();
     setIsEditing(true);
+    toast.success("profile updated");
   };
 
   const {
@@ -65,7 +67,9 @@ const Profile = () => {
               {...register("PhotoURL", { required: "PhotoURL is required" })}
               error={errors?.PhotoURL?.message}
             />
-            <Button className="btn-primary" type="submit">{isEditing ? "Save" : "Edit"}</Button>
+            <Button className="btn-primary" type="submit">
+              {isEditing ? "Save" : "Edit"}
+            </Button>
           </form>
         )}
       </div>

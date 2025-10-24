@@ -42,22 +42,24 @@ const Navbar = () => {
             Login
           </Link>
         )}
-        <Link to={"/profile"}>
-          <div className="dropdown dropdown-end ">
-            <div
-              tabIndex={0}
-              role="button"
-              className="btn btn-ghost btn-circle avatar"
-            >
-              <div title="img" className="w-10 rounded-full">
-                <img
-                  alt="Tailwind CSS Navbar component"
-                  src={userData?.photoURL}
-                />
+        {userData && (
+          <Link to={"/profile"}>
+            <div className="dropdown dropdown-end ">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost btn-circle avatar"
+              >
+                <div title="img" className="w-10 rounded-full">
+                  <img
+                    alt="Tailwind CSS Navbar component"
+                    src={userData?.photoURL}
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        )}
       </div>
     </div>
   );

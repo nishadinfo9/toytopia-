@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { UserContext } from "../contex/AuthContext";
 import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const SocialLogin = () => {
   const { googleLogin } = useContext(UserContext);
@@ -11,8 +12,10 @@ const SocialLogin = () => {
       const user = await googleLogin();
       console.log("created", user);
       navigate(location.state || "/");
+      toast.success("google login successfully");
     } catch (error) {
       console.log(error);
+      toast.error("google login faild");
     }
   };
 
