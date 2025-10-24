@@ -9,8 +9,7 @@ const SocialLogin = () => {
   const location = useLocation();
   const googleLoginHandler = async () => {
     try {
-      const user = await googleLogin();
-      console.log("created", user);
+      await googleLogin();
       navigate(location.state || "/");
       toast.success("google login successfully");
     } catch (error) {

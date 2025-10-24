@@ -1,11 +1,10 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 // import { IoEye } from "react-icons/io5";
 import { IoEyeOff } from "react-icons/io5";
 
 const Input = ({
   label,
   onclick,
-
   show = true,
   error,
   type = "text",
