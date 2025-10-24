@@ -5,11 +5,16 @@ import Register from "../pages/Register";
 import ProtectedRouter from "../Protected/ProtectedRouter";
 import Home from "../pages/Home";
 import Layout from "../Layout/Layout";
+import Notfound from "../pages/Notfound";
+import ForgotPassword from "../pages/ForgotPassword";
+import Profile from "../pages/Profile";
 
 const AppRouter = () => {
   const router = createBrowserRouter([
     { path: "/login", element: <Login /> },
     { path: "/register", element: <Register /> },
+    { path: "/forgot-password", element: <ForgotPassword /> },
+    { path: "/*", element: <Notfound /> },
     {
       path: "/",
       element: <Layout />,
@@ -20,6 +25,15 @@ const AppRouter = () => {
           element: (
             <ProtectedRouter>
               <Home />
+            </ProtectedRouter>
+          ),
+        },
+        {
+          index: true,
+          path: "/profile",
+          element: (
+            <ProtectedRouter>
+              <Profile />
             </ProtectedRouter>
           ),
         },

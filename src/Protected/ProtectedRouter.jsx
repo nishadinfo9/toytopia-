@@ -1,7 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
+import { UserContext } from "../contex/AuthContext";
+import Loader from "../utils/Loader";
+import { Navigate, useLocation } from "react-router-dom";
 
 const ProtectedRouter = ({ children }) => {
-  return <div>{children}</div>;
+  const { loading, userData } = useContext(UserContext);
+  const location = useLocation();
+
+  if (loading) return <Loader />;
+  if (userData && userData?.email) return children;
+
+  return <Navigate to={location.state || "/login"} />;
 };
 
 export default ProtectedRouter;
