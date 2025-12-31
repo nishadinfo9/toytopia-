@@ -52,8 +52,6 @@ const AuthContext = ({ children }) => {
     });
   }, []);
 
-  //social login
-
   const googleLogin = () => {
     setLoading(true);
     return signInWithPopup(auth, googleProvider);
